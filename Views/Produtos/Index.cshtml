@@ -1,0 +1,47 @@
+@{
+    Layout = "/Views/Shared/_LayoutBasico.cshtml";
+}
+
+@model List<MvcApp.Models.ProdutoModel>
+
+<h1>Lista de Produtos</h1>
+
+<table class="table table-striped-columns">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Imagem</th> @* Nova coluna para a imagem *@
+            <th>Ação</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var produto in Model)
+        {
+            <tr>
+                <td>@produto.Id</td>
+                <td>@produto.Nome</td>
+                <td>@produto.Preco</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(produto.ImagemUrl))
+                    {
+                        <img src="~/images/@produto.ImagemUrl" alt="Imagem do produto @produto.Nome" style="max-width: 100px; height: auto;" />
+                    }
+                    else
+                    {
+                        <span>Sem Imagem</span>
+                    }
+                </td>
+                <td style='display:flex;gap:30px'>
+                    <a href="@Url.Action("Detalhes", "Produtos", new { id = produto.Id })" class="btn btn-success btn-sm">Ver</a>
+                    <a href="@Url.Action("Editar", "Produtos", new { id = produto.Id })" class="btn btn-success btn-sm">Editar</a>
+                    <form asp-controller="Produtos" asp-action="Deletar" method="post" onsubmit="return confirm('Tem certeza que deseja deletar o produto @produto.Nome?');">
+                        <input type="hidden" name="id" value="@produto.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">Deletar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
